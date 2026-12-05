@@ -28,7 +28,7 @@
   },
   "effectiveDate": "2026-12-11",
   "severity": "medium",
-  "migrationNote": "Switch both to gpt-5.6-sol with reasoning.mode: pro, the replacement OpenAI's deprecations page names. That adds a request setting as well as changing the model name, so SHAPI offers no automatic swap. Re-run fine-tunes on a supported base model.",
+  "migrationNote": "Switch both to gpt-6.2-sol with reasoning.mode: pro, the replacement OpenAI's deprecations page names. That adds a request setting as well as changing the model name, so SHAPI offers no automatic swap. Re-run fine-tunes on a supported base model.",
   "sources": [
     "https://developers.openai.com/api/docs/deprecations",
     "https://developers.openai.com/api/docs/models/gpt-5-pro.md",
@@ -38,21 +38,21 @@
   "provenance": [
     {
       "url": "https://developers.openai.com/api/docs/deprecations",
-      "quote": "Dec 11, 2026 gpt-5-pro | gpt-5-pro-2025-10-06 gpt-5.6-sol (reasoning.mode: pro) Dec 11, 2026 o3 | o3-2025-04-16 gpt-5.6-sol Dec 11, 2026 o3-pro | o3-pro-2025-06-10 gpt-5.6-sol (reasoning.mode: pro)",
-      "sourceSha256": "bf03188801ec0f9e8ec48061388f093e49b85890a684562a4a0702df2174493f",
-      "fetchedAt": "2026-11-09T03:12:00.261Z"
+      "quote": "Dec 11, 2026 gpt-5-pro, gpt-5-pro-2025-10-06 Deprecated gpt-6.2-sol (reasoning.mode: pro) in the Responses API Jun 11, 2026 Dec 11, 2026 o3, o3-2025-04-16 Deprecated gpt-6.2-sol Jun 11, 2026 Dec 11, 2026 o3-pro, o3-pro-2025-06-10 Deprecated gpt-6.2-sol (reasoning.mode: pro) in the Responses API Jun 11, 2026",
+      "sourceSha256": "47e7fda89990d4074307a3b57fe5ad5156f9c95c1a138c87c112f4c78eb5542c",
+      "fetchedAt": "2026-12-05T21:23:37.161Z"
     },
     {
       "url": "https://developers.openai.com/api/docs/models/gpt-5-pro.md",
       "quote": "| Chat Completions | `v1/chat/completions` | Not supported |",
-      "sourceSha256": "ed0e0caec9df665bfe5800baeefcfea8a067597aa8c2d23702f920976d9155ac",
-      "fetchedAt": "2026-11-09T03:12:01.389Z"
+      "sourceSha256": "b1ffeff26ce077fd81d97c3e44faf4a351ca000d657016e44910867269198970",
+      "fetchedAt": "2026-12-05T21:23:38.253Z"
     },
     {
       "url": "https://developers.openai.com/api/docs/models/o3-pro.md",
       "quote": "| Chat Completions | `v1/chat/completions` | Not supported |",
       "sourceSha256": "3b41ae9e053c803346698ebdaf1a3cb5a02067d5f149a94681a462f361d07fed",
-      "fetchedAt": "2026-11-09T03:12:02.510Z"
+      "fetchedAt": "2026-12-05T21:23:39.344Z"
     }
   ]
 }
