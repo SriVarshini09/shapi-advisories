@@ -1,8 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/SriVarshini09/shapi-advisories/main/schema/advisory.schema.json",
-  "title": "SHAPI advisory",
-  "description": "A third-party API behavior change: which endpoint or model, what changed, when, what code it breaks (trigger), and the evidence. Schema v2: optional surface (http-endpoint or model), publisher, verifiedBy, providerVerified and disputes.",
   "anyOf": [
     {
       "type": "object",
@@ -221,6 +218,38 @@
                 "type": "string",
                 "minLength": 1
               }
+            },
+            "when": {
+              "type": "object",
+              "properties": {
+                "body": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "values": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "values"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "body"
+              ]
             }
           },
           "anyOf": [
@@ -853,6 +882,14 @@
             "replacement": {
               "type": "string",
               "minLength": 1
+            },
+            "removedParams": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
             },
             "hosts": {
               "minItems": 1,
