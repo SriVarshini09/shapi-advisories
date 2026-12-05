@@ -7,7 +7,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
 // The providers that serve models: those with `modelEndpoints` in SHAPI's packages/core/providers.json.
-const MODEL_HOSTS = ["openai", "anthropic", "google-gemini", "aws-bedrock", "google-vertex"];
+const MODEL_HOSTS = ["openai", "anthropic", "google-gemini", "aws-bedrock", "google-vertex", "azure-openai"];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const schema = JSON.parse(readFileSync(path.join(root, "schema/advisory.schema.json"), "utf8"));
