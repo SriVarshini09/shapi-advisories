@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
+// The providers that serve models: those with `modelEndpoints` in SHAPI's packages/core/providers.json.
+const MODEL_HOSTS = ["openai", "anthropic", "google-gemini", "aws-bedrock", "google-vertex"];
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const schema = JSON.parse(readFileSync(path.join(root, "schema/advisory.schema.json"), "utf8"));
 const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -52,7 +55,7 @@ function checkFile(dir, where, file) {
 function checkModel(where, advisory) {
   const hosts = advisory.model.hosts.map((h) => h.host);
   if (new Set(hosts).size !== hosts.length) errors.push(`${where}: each model host appears once`);
-  for (const host of hosts) if (host !== advisory.provider) errors.push(`${where}: model host "${host}" must be the provider (${advisory.provider}) until SHAPI matches cloud hosts`);
+  for (const host of hosts) if (!MODEL_HOSTS.includes(host)) errors.push(`${where}: model host "${host}" must be a provider that serves models (${MODEL_HOSTS.join(", ")})`);
   const earliest = advisory.model.hosts.map((h) => h.effectiveDate).sort()[0];
   if (advisory.effectiveDate !== earliest) errors.push(`${where}: effectiveDate must be the earliest model host date (${earliest})`);
 }
