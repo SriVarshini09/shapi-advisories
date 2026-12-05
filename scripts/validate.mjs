@@ -45,6 +45,16 @@ function checkFile(dir, where, file) {
   }
   for (const url of advisory.sources) if (!url.startsWith("https://")) errors.push(`${where}: source must be https: ${url}`);
   if (advisory.status === "verified" && advisory.sources.length < 1) errors.push(`${where}: a verified advisory needs at least one source`);
+  if (advisory.surface === "model") checkModel(where, advisory);
+}
+
+// The model advisory rules a JSON Schema cannot express (SHAPI checks the same in AdvisoryRecordSchema).
+function checkModel(where, advisory) {
+  const hosts = advisory.model.hosts.map((h) => h.host);
+  if (new Set(hosts).size !== hosts.length) errors.push(`${where}: each model host appears once`);
+  for (const host of hosts) if (host !== advisory.provider) errors.push(`${where}: model host "${host}" must be the provider (${advisory.provider}) until SHAPI matches cloud hosts`);
+  const earliest = advisory.model.hosts.map((h) => h.effectiveDate).sort()[0];
+  if (advisory.effectiveDate !== earliest) errors.push(`${where}: effectiveDate must be the earliest model host date (${earliest})`);
 }
 
 if (errors.length) {

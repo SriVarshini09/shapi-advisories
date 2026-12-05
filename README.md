@@ -117,6 +117,14 @@ One JSON file per advisory in [`advisories/`](advisories), named `<id>.json` and
 - **`sources`**, **`status`**: `verified` means checked against a primary source or two independent ones. `unverified` means secondary reports only.
 - **`evidence`** (optional): the before and after responses SHAPI's canaries observed.
 
+Schema v2 adds optional fields. Every advisory above stays valid as written.
+
+- **`surface`**: absent or `"http-endpoint"` for an advisory about one endpoint, as above. `"model"` is a model retirement. Instead of `endpoint` and `trigger`, it has `model`: the `ids` as code sends them, an optional `replacement`, and `hosts`, each with its own `effectiveDate` and optional `ids` and `publishedNotice`. It applies to every endpoint that takes the model, so one file covers what used to take one file per endpoint. The top-level `effectiveDate` is the earliest host date. For now, the only host is the provider's own API.
+- **`publisher`**: who wrote it (`shapi`, `provider` or `community`). Absent means SHAPI.
+- **`verifiedBy`**: who checked a verified advisory.
+- **`providerVerified`**: the provider confirmed it. This is not the same as `status: "verified"`, which is SHAPI's own check.
+- **`disputes`**: the public dispute record. An open dispute never holds an advisory back.
+
 ## Use it
 
 - **The SHAPI CLI** ships these advisories: `npx shapi-cli scan .`
