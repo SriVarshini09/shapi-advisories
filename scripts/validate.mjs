@@ -45,6 +45,23 @@ function checkFile(dir, where, file) {
   }
   for (const url of advisory.sources) if (!url.startsWith("https://")) errors.push(`${where}: source must be https: ${url}`);
   if (advisory.status === "verified" && advisory.sources.length < 1) errors.push(`${where}: a verified advisory needs at least one source`);
+  if (advisory.publisher?.type === "community") for (const problem of communityProblems(advisory)) errors.push(`${where}: ${problem}`);
+}
+
+// A community advisory (filed with the "Report an API change" form) may be verified only when the promotion rule holds
+// and someone other than its author checked it. SHAPI's own copy also waits for a reviewed verifier bundle, which this
+// public repository can't see (YC packages/core/src/community.ts, communityPublishable).
+function communityProblems(advisory) {
+  if (advisory.status !== "verified") return [];
+  const problems = [];
+  const provenance = advisory.provenance ?? [];
+  if (!provenance.length) problems.push("a verified community advisory needs provenance (a source fetched with the quote that backs it)");
+  const sites = new Set(provenance.map((p) => new URL(p.url).hostname.replace(/^www\./, "")));
+  if (provenance.length && sites.size < 2 && !advisory.evidence) problems.push("a verified community advisory needs a second source on another site, or evidence that SHAPI saw the change");
+  const author = advisory.publisher.name?.toLowerCase();
+  const reviewers = (advisory.verifiedBy ?? []).filter((r) => r !== "promotion-check" && r.toLowerCase() !== author);
+  if (!reviewers.length) problems.push("a verified community advisory needs verifiedBy with a reviewer who is not its author");
+  return problems;
 }
 
 if (errors.length) {
