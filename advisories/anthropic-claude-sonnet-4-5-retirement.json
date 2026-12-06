@@ -26,7 +26,7 @@
   },
   "effectiveDate": "2026-11-30",
   "severity": "medium",
-  "migrationNote": "Change the model to claude-sonnet-5-5 (Anthropic's recommended replacement) and follow the Sonnet 4.5 to 5.5 migration guide, because some request shapes Sonnet 4.5 accepts (for example sampling parameters or forced tool use) can return 400 on newer models. Amazon Bedrock and Google-managed Google Cloud set their own retirement dates.",
+  "migrationNote": "Change the model to claude-sonnet-5-5 (Anthropic's recommended replacement) and follow the Sonnet 4.5 to 5.5 migration guide, because some request shapes Sonnet 4.5 accepts (for example sampling parameters or forced tool use) can return 400 on newer models. SHAPI's fix removes temperature, top_p and top_k where the call sends them, because Sonnet 5.5 refuses them; dropping a deliberate temperature: 0 changes how deterministic the output is, so check that the call still behaves as intended. Amazon Bedrock and Google-managed Google Cloud set their own retirement dates.",
   "recipeId": "apply-fix",
   "fix": {
     "body": [
@@ -42,6 +42,18 @@
             "to": "claude-sonnet-5-5"
           }
         ]
+      },
+      {
+        "field": "temperature",
+        "remove": true
+      },
+      {
+        "field": "top_p",
+        "remove": true
+      },
+      {
+        "field": "top_k",
+        "remove": true
       }
     ]
   },
