@@ -42,6 +42,18 @@
             "to": "claude-sonnet-5-5"
           }
         ]
+      },
+      {
+        "field": "temperature",
+        "remove": true
+      },
+      {
+        "field": "top_p",
+        "remove": true
+      },
+      {
+        "field": "top_k",
+        "remove": true
       }
     ]
   },
