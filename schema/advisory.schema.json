@@ -178,6 +178,14 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "prefixes": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 2
+                    }
                   }
                 },
                 "required": [
