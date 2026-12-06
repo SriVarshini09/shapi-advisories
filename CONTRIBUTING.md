@@ -25,8 +25,11 @@ Not sure how to write the JSON? Open an issue with **Report an API change** (`.g
 An advisory you report or write is a community advisory. It goes in `advisories/community/` and names you: `publisher: { "type": "community", "name": "<your login>" }`. It may be marked `verified` only when:
 
 - it has `provenance`, the provider's words with the page they came from;
-- it has a second source on another site;
-- a maintainer other than you checked it: their login is in `verifiedBy`, and it is on `community/maintainers.json`.
+- it has a second source on another site.
+
+SHAPI publishes it to its users only after a SHAPI maintainer other than you has reviewed that exact version, with its verifier bundle. The review is recorded on SHAPI's side, so any later edit needs a new one. `verifiedBy` in the file is for display and isn't trusted.
+
+Pull requests from contributors may change only `advisories/community/`. The other folders hold SHAPI's own advisories, which go out without the community review, so only maintainers change them.
 
 `npm run validate` checks these. SHAPI also waits for a reviewed verifier bundle (the held-out checks that prove a fix) before your advisory reaches its users. Until then it stays here, visible and credited to you.
 

@@ -16,8 +16,6 @@ const validate = ajv.compile(schema);
 // matcher feature (see its README); advisories/community/ holds community advisories (from the "Report an API change"
 // form). They all follow the same rules, and ids are unique across them.
 const folders = ["advisories", "advisories/pending", "advisories/community"];
-// The logins that may review a community advisory. Empty until the maintainers fill it in.
-const maintainers = new Set(JSON.parse(readFileSync(path.join(root, "community/maintainers.json"), "utf8")).maintainers.map((m) => m.toLowerCase()));
 const errors = [];
 const ids = new Map();
 const counts = {};
@@ -53,10 +51,12 @@ function checkFile(dir, where, file, inCommunity) {
 }
 
 // A community advisory (filed with the "Report an API change" form) lives in advisories/community/ and names its author.
-// It may be verified only when it has two sources on different sites and a maintainer from community/maintainers.json
-// who isn't its author checked it. Nothing it says about itself counts: its own `evidence` isn't a witness. SHAPI's own
-// copy also waits for a reviewed verifier bundle, which this public repository can't see (YC
-// packages/core/src/community.ts, communityPublishable).
+// It may be verified only when it has two sources on different sites; its own `evidence` isn't a witness. Who reviewed
+// it isn't checked here: `verifiedBy` is written by the contributor too. SHAPI publishes a community advisory only with
+// a maintainer's review line for that exact version, kept on SHAPI's side (YC packages/core/src/community.ts,
+// communityPublishable).
+// The limit: a record outside advisories/community/ with no publisher isn't seen as community at all, so only
+// maintainers may change the other folders (CODEOWNERS or a ruleset).
 function communityProblems(advisory, inCommunity) {
   const problems = [];
   if (!inCommunity) problems.push("a community advisory belongs in advisories/community/");
@@ -67,8 +67,6 @@ function communityProblems(advisory, inCommunity) {
   if (!provenance.length) problems.push("a verified community advisory needs provenance (a source fetched with the quote that backs it)");
   const sites = new Set(provenance.map((p) => new URL(p.url).hostname.replace(/^www\./, "")));
   if (provenance.length && sites.size < 2) problems.push("a verified community advisory needs a second source on another site (its own evidence doesn't count)");
-  const reviewers = (advisory.verifiedBy ?? []).map((r) => r.toLowerCase()).filter((r) => maintainers.has(r) && r !== author);
-  if (!reviewers.length) problems.push("a verified community advisory needs verifiedBy with a maintainer (community/maintainers.json) who is not its author");
   return problems;
 }
 
