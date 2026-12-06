@@ -1,0 +1,110 @@
+name: Report an API change
+description: A third-party API changed, or will change on a stated date. A maintainer turns this into an advisory.
+title: "[advisory] "
+labels: ["advisory", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Each report becomes an **unverified** community advisory first. It is published as verified only
+        after a maintainer who is not you has checked the sources (the promotion rule: the provider's own words, plus a
+        second site or SHAPI seeing the change) and a reviewed verifier bundle exists for it. See CONTRIBUTING.md.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: The provider id, lowercase, as in other advisories (stripe, github, openai, shopify).
+      placeholder: stripe
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: What changed, in one line.
+      placeholder: Charges API requires currency on every request from 2027-03-01
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: HTTP method
+      options: [GET, POST, PUT, PATCH, DELETE]
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Endpoint path
+      description: The path, with parameters as {name}.
+      placeholder: /v1/charges/{id}
+    validations:
+      required: true
+  - type: dropdown
+    id: change_class
+    attributes:
+      label: Kind of change
+      options: [status-code, field-rename, enum-added, required-field, version-sunset, scope-change, auth]
+    validations:
+      required: true
+  - type: input
+    id: effective_date
+    attributes:
+      label: Effective date
+      description: When it takes (or took) effect, YYYY-MM-DD.
+      placeholder: "2027-03-01"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [critical, high, medium, low]
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What changed
+      description: What the provider changed, and what breaks for code that relied on the old behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: Which calls are affected
+      description: What a call must do to break, for example "compares the response status to 204". Not just "calls this endpoint".
+    validations:
+      required: true
+  - type: textarea
+    id: migration
+    attributes:
+      label: How to migrate
+      description: What a developer changes, in one read.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: One https:// link per line. The provider's changelog, docs or a support reply first.
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: The provider's words
+      description: The exact sentence from the first source that says this, copied as written.
+  - type: textarea
+    id: example
+    attributes:
+      label: Code that breaks
+      description: A few lines that depended on the old behavior.
+      render: ts
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I agree to license this report under CC BY 4.0, the license of this repository.
+          required: true

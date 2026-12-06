@@ -13,8 +13,9 @@ addFormats(ajv);
 const validate = ajv.compile(schema);
 
 // advisories/ is what SHAPI matches. advisories/pending/ holds researched advisories that wait for a
-// matcher feature (see its README); they follow the same rules, and ids are unique across both.
-const folders = ["advisories", "advisories/pending"];
+// matcher feature (see its README); advisories/community/ holds community advisories (from the "Report an API change"
+// form). They all follow the same rules, and ids are unique across them.
+const folders = ["advisories", "advisories/pending", "advisories/community"];
 const errors = [];
 const ids = new Map();
 const counts = {};
@@ -22,10 +23,10 @@ for (const folder of folders) {
   const dir = path.join(root, folder);
   const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
   counts[folder] = files.length;
-  for (const file of files) checkFile(dir, `${folder}/${file}`, file);
+  for (const file of files) checkFile(dir, `${folder}/${file}`, file, folder === "advisories/community");
 }
 
-function checkFile(dir, where, file) {
+function checkFile(dir, where, file, inCommunity) {
   let advisory;
   try {
     advisory = JSON.parse(readFileSync(path.join(dir, file), "utf8"));
@@ -45,10 +46,32 @@ function checkFile(dir, where, file) {
   }
   for (const url of advisory.sources) if (!url.startsWith("https://")) errors.push(`${where}: source must be https: ${url}`);
   if (advisory.status === "verified" && advisory.sources.length < 1) errors.push(`${where}: a verified advisory needs at least one source`);
+  const community = inCommunity || advisory.publisher?.type === "community";
+  if (community) for (const problem of communityProblems(advisory, inCommunity)) errors.push(`${where}: ${problem}`);
+}
+
+// A community advisory (filed with the "Report an API change" form) lives in advisories/community/ and names its author.
+// It may be verified only when it has two sources on different sites; its own `evidence` isn't a witness. Who reviewed
+// it isn't checked here: `verifiedBy` is written by the contributor too. SHAPI publishes a community advisory only with
+// a maintainer's review line for that exact version, kept on SHAPI's side (YC packages/core/src/community.ts,
+// communityPublishable).
+// The limit: a record outside advisories/community/ with no publisher isn't seen as community at all, so only
+// maintainers may change the other folders (CODEOWNERS or a ruleset).
+function communityProblems(advisory, inCommunity) {
+  const problems = [];
+  if (!inCommunity) problems.push("a community advisory belongs in advisories/community/");
+  const author = advisory.publisher?.type === "community" ? advisory.publisher.name?.trim().toLowerCase() : undefined;
+  if (!author) problems.push('a community advisory needs publisher: { "type": "community", "name": "<the reporter\'s login>" }');
+  if (advisory.status !== "verified") return problems;
+  const provenance = advisory.provenance ?? [];
+  if (!provenance.length) problems.push("a verified community advisory needs provenance (a source fetched with the quote that backs it)");
+  const sites = new Set(provenance.map((p) => new URL(p.url).hostname.replace(/^www\./, "")));
+  if (provenance.length && sites.size < 2) problems.push("a verified community advisory needs a second source on another site (its own evidence doesn't count)");
+  return problems;
 }
 
 if (errors.length) {
   console.error(`${errors.length} problem${errors.length === 1 ? "" : "s"}:\n${errors.map((e) => `  ${e}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`${counts.advisories} advisories valid, ${counts["advisories/pending"]} pending`);
+console.log(`${counts.advisories} advisories valid, ${counts["advisories/pending"]} pending, ${counts["advisories/community"]} community`);
