@@ -25,6 +25,20 @@
           "o1-pro",
           "o3-mini",
           "o4-mini"
+        ],
+        "prefixes": [
+          "ft:gpt-3.5-turbo:",
+          "ft:gpt-3.5-turbo-0125:",
+          "ft:gpt-4:",
+          "ft:gpt-4-0613:",
+          "ft:gpt-4-1106-preview:",
+          "ft:gpt-4-turbo:",
+          "ft:gpt-4.1-nano:",
+          "ft:gpt-4o-2024-05-13:",
+          "ft:o1:",
+          "ft:o1-pro:",
+          "ft:o3-mini:",
+          "ft:o4-mini:"
         ]
       }
     ]
