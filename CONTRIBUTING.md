@@ -22,11 +22,11 @@ Not sure how to write the JSON? Open an issue with **Report an API change** (`.g
 
 ## Community advisories
 
-An advisory you report or write is a community advisory (`publisher.type: "community"`). It may be marked `verified` only when:
+An advisory you report or write is a community advisory. It goes in `advisories/community/` and names you: `publisher: { "type": "community", "name": "<your login>" }`. It may be marked `verified` only when:
 
 - it has `provenance`, the provider's words with the page they came from;
-- it has a second source on another site, or evidence that SHAPI saw the change itself;
-- someone other than you checked it: their login is in `verifiedBy`.
+- it has a second source on another site;
+- a maintainer other than you checked it: their login is in `verifiedBy`, and it is on `community/maintainers.json`.
 
 `npm run validate` checks these. SHAPI also waits for a reviewed verifier bundle (the held-out checks that prove a fix) before your advisory reaches its users. Until then it stays here, visible and credited to you.
 
